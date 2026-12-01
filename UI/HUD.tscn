@@ -4,17 +4,38 @@
 [ext_resource type="Script" uid="uid://c8xm667gythjc" path="res://UI/esfera.gd" id="2_esf"]
 [ext_resource type="Texture2D" uid="uid://dm2dxunf4fjev" path="res://UI/hud/marco_esfera.png" id="3_marco"]
 [ext_resource type="Texture2D" uid="uid://d2csq2kx5l1ts" path="res://UI/hud/marco_slot.png" id="4_slot"]
+[ext_resource type="Script" path="res://UI/icono_impulso.gd" id="5_imp"]
+[ext_resource type="FontFile" uid="uid://cvokqofncrctc" path="res://assets/Fonts/ZenAntique-Regular.ttf" id="6_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fondo"]
 content_margin_left = 16.0
 content_margin_top = 16.0
 content_margin_right = 16.0
-content_margin_bottom = 16.0
+content_margin_bottom = 14.0
 bg_color = Color(0.03, 0.05, 0.07, 0.6)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_bg"]
+bg_color = Color(0.08, 0.09, 0.12, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.30, 0.22, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_fill"]
+bg_color = Color(0.78, 0.60, 0.26, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="HUD" type="CanvasLayer" unique_id=431731274]
 layer = 10
@@ -22,7 +43,7 @@ script = ExtResource("1_hud")
 
 [node name="Margen" type="MarginContainer" parent="." unique_id=2077866386]
 offset_right = 360.0
-offset_bottom = 120.0
+offset_bottom = 156.0
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 
@@ -30,20 +51,24 @@ theme_override_constants/margin_top = 24
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_fondo")
 
-[node name="Fila" type="HBoxContainer" parent="Margen/Fondo" unique_id=1078254739]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Fe" type="HBoxContainer" parent="Margen/Fondo/Fila" unique_id=269133148]
+[node name="Contenedor" type="VBoxContainer" parent="Margen/Fondo"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Esfera1" type="Control" parent="Margen/Fondo/Fila/Fe" unique_id=2044922053]
+[node name="Fila" type="HBoxContainer" parent="Margen/Fondo/Contenedor" unique_id=1078254739]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Fe" type="HBoxContainer" parent="Margen/Fondo/Contenedor/Fila" unique_id=269133148]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Esfera1" type="Control" parent="Margen/Fondo/Contenedor/Fila/Fe" unique_id=2044922053]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 script = ExtResource("2_esf")
 
-[node name="Marco" type="TextureRect" parent="Margen/Fondo/Fila/Fe/Esfera1" unique_id=533391474]
+[node name="Marco" type="TextureRect" parent="Margen/Fondo/Contenedor/Fila/Fe/Esfera1" unique_id=533391474]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,12 +79,12 @@ mouse_filter = 2
 texture = ExtResource("3_marco")
 expand_mode = 1
 
-[node name="Esfera2" type="Control" parent="Margen/Fondo/Fila/Fe" unique_id=1123748509]
+[node name="Esfera2" type="Control" parent="Margen/Fondo/Contenedor/Fila/Fe" unique_id=1123748509]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 script = ExtResource("2_esf")
 
-[node name="Marco" type="TextureRect" parent="Margen/Fondo/Fila/Fe/Esfera2" unique_id=946593995]
+[node name="Marco" type="TextureRect" parent="Margen/Fondo/Contenedor/Fila/Fe/Esfera2" unique_id=946593995]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,12 +95,12 @@ mouse_filter = 2
 texture = ExtResource("3_marco")
 expand_mode = 1
 
-[node name="Esfera3" type="Control" parent="Margen/Fondo/Fila/Fe" unique_id=285800688]
+[node name="Esfera3" type="Control" parent="Margen/Fondo/Contenedor/Fila/Fe" unique_id=285800688]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 script = ExtResource("2_esf")
 
-[node name="Marco" type="TextureRect" parent="Margen/Fondo/Fila/Fe/Esfera3" unique_id=1396718379]
+[node name="Marco" type="TextureRect" parent="Margen/Fondo/Contenedor/Fila/Fe/Esfera3" unique_id=1396718379]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,11 +111,12 @@ mouse_filter = 2
 texture = ExtResource("3_marco")
 expand_mode = 1
 
-[node name="SlotImpulso" type="Control" parent="Margen/Fondo/Fila" unique_id=115612939]
+[node name="SlotImpulso" type="Control" parent="Margen/Fondo/Contenedor/Fila" unique_id=115612939]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+script = ExtResource("5_imp")
 
-[node name="Marco" type="TextureRect" parent="Margen/Fondo/Fila/SlotImpulso" unique_id=884992012]
+[node name="Marco" type="TextureRect" parent="Margen/Fondo/Contenedor/Fila/SlotImpulso" unique_id=884992012]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,3 +126,35 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4_slot")
 expand_mode = 1
+
+[node name="EstadoProgreso" type="VBoxContainer" parent="Margen/Fondo/Contenedor"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="FilaTexto" type="HBoxContainer" parent="Margen/Fondo/Contenedor/EstadoProgreso"]
+layout_mode = 2
+
+[node name="NivelLabel" type="Label" parent="Margen/Fondo/Contenedor/EstadoProgreso/FilaTexto"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.62, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 18
+text = "Nv. 1"
+
+[node name="XPLabel" type="Label" parent="Margen/Fondo/Contenedor/EstadoProgreso/FilaTexto"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.90, 0.88, 0.82, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 15
+text = "0 / 50 XP"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BarraXP" type="ProgressBar" parent="Margen/Fondo/Contenedor/EstadoProgreso"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xp_fill")
+max_value = 50.0
+show_percentage = false
