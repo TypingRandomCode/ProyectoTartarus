@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://c7g7vmipp30ii"]
+
+[ext_resource type="Script" uid="uid://5r0qr2h4760p" path="res://Maps/MenuInicio.gd" id="1_0es1e"]
+[ext_resource type="Texture2D" uid="uid://ct7bg22jb853l" path="res://assets/assets_hollow_japon/backgrounds/fondo_menu_inicio.png" id="1_uwj7n"]
+[ext_resource type="FontFile" uid="uid://cvokqofncrctc" path="res://assets/Fonts/ZenAntique-Regular.ttf" id="2_t3jgl"]
+[ext_resource type="Texture2D" uid="uid://ujiyca5v1bmx" path="res://assets/assets_hollow_japon/tilesets/sello_hanko_menu.png" id="3_0es1e"]
+[ext_resource type="Texture2D" uid="uid://cdhgbh7kk4307" path="res://assets/assets_hollow_japon/tilesets/separador_dorado.png" id="4_he7da"]
+[ext_resource type="Texture2D" uid="uid://ch18xp6mj3ym8" path="res://assets/assets_hollow_japon/tilesets/boton_tinta_normal.png" id="5_ch1j5"]
+[ext_resource type="Texture2D" uid="uid://cjm0hqn3lj764" path="res://assets/assets_hollow_japon/tilesets/boton_tinta_dorado_hover.png" id="6_p77qi"]
+
+[node name="MenuInicio" type="Control" unique_id=1557571791]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_0es1e")
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=150236327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_uwj7n")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="CentroUI" type="VBoxContainer" parent="." unique_id=866787434]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.34
+anchor_right = 0.5
+anchor_bottom = 0.66
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="FilaTitulo" type="HBoxContainer" parent="CentroUI" unique_id=133076975]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Titulo" type="Label" parent="CentroUI/FilaTitulo" unique_id=1784190251]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98039216, 0.9411765, 0.83137256, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8509804)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_t3jgl")
+theme_override_font_sizes/font_size = 106
+text = "SHURA"
+
+[node name="Sello" type="TextureRect" parent="CentroUI/FilaTitulo" unique_id=1058473289]
+custom_minimum_size = Vector2(115, 115)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_0es1e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Separador" type="TextureRect" parent="CentroUI" unique_id=342167666]
+custom_minimum_size = Vector2(390, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_he7da")
+
+[node name="Subtitulo" type="Label" parent="CentroUI" unique_id=436026240]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t3jgl")
+theme_override_font_sizes/font_size = 31
+text = "La Fe de los Caídos"
+horizontal_alignment = 1
+
+[node name="BtnJugar" type="TextureButton" parent="CentroUI" unique_id=390016777]
+custom_minimum_size = Vector2(400, 58)
+layout_mode = 2
+mouse_filter = 2
+texture_normal = ExtResource("5_ch1j5")
+texture_hover = ExtResource("6_p77qi")
+texture_focused = ExtResource("6_p77qi")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="JUGAR" type="Label" parent="CentroUI/BtnJugar" unique_id=1286107844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_t3jgl")
+theme_override_font_sizes/font_size = 25
+text = "JUGAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnSalir" type="TextureButton" parent="CentroUI" unique_id=1063292392]
+custom_minimum_size = Vector2(400, 58)
+layout_mode = 2
+mouse_filter = 2
+texture_normal = ExtResource("5_ch1j5")
+texture_hover = ExtResource("6_p77qi")
+texture_focused = ExtResource("6_p77qi")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Salir" type="Label" parent="CentroUI/BtnSalir" unique_id=1853547559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_t3jgl")
+theme_override_font_sizes/font_size = 25
+text = "SALIR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TelonFade" type="ColorRect" parent="." unique_id=268073089]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
