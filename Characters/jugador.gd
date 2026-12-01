@@ -1,10 +1,13 @@
 extends CharacterBody2D
 
+signal fe_cambiada(actual: int, maximo: int)
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const TIEMPO_INVULNERABLE = 0.8   # segundos sin recibir daño tras un golpe
 
-var fe: int = 3                   # muere con 3 golpes
+var fe_maxima: int = 3
+var fe: int = fe_maxima           # muere con 3 golpes
 var atacando: bool = false
 var invulnerable: bool = false
 var muerto: bool = false
@@ -14,7 +17,9 @@ var anim_actual: String = ""
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 func _ready() -> void:
+	add_to_group("jugador")
 	$HitboxAtaque.body_entered.connect(_on_hitbox_ataque_body_entered)
+	fe_cambiada.emit(fe, fe_maxima)
 
 func _physics_process(delta):
 	if muerto:
@@ -53,16 +58,25 @@ func actualizar_animacion(direction: float) -> void:
 		anim_actual = nueva
 		anim_player.play(nueva)
 
-# ---------- Recibir daño ----------
+# ---------- Recibir daño / Fe ----------
 func recibir_dano(cantidad: int = 1):
 	if invulnerable or muerto:
 		return
-	fe -= cantidad
+	fe = max(0, fe - cantidad)
+	fe_cambiada.emit(fe, fe_maxima)
 	print("Fe restante: ", fe)
 	if fe <= 0:
 		morir()
 	else:
 		parpadear()
+
+func restaurar_fe(cantidad: int = fe_maxima) -> void:
+	muerto = false
+	invulnerable = false
+	atacando = false
+	$Sprite2D.modulate = Color.WHITE
+	fe = min(fe_maxima, fe + cantidad)
+	fe_cambiada.emit(fe, fe_maxima)
 
 func parpadear() -> void:
 	invulnerable = true
@@ -74,9 +88,11 @@ func parpadear() -> void:
 	tw.tween_callback(func(): invulnerable = false)
 
 func morir() -> void:
+	if muerto:
+		return
 	muerto = true
 	print("El alma se ha perdido. Reapareciendo...")
-	get_tree().reload_current_scene.call_deferred()
+	GestorPartida.reaparecer.call_deferred(self)
 
 # ---------- Atacar ----------
 func realizar_ataque() -> void:

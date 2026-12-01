@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://db78fh3vu0eiw"]
+
+[ext_resource type="Script" uid="uid://mlwd78w748f6" path="res://Maps/MenuPausa.gd" id="1_jhhtt"]
+[ext_resource type="Texture2D" uid="uid://b1dv8fjpi0jm8" path="res://assets/assets_hollow_japon/tilesets/panel_pausa_lateral.png" id="1_vu0xo"]
+[ext_resource type="Texture2D" uid="uid://pw5xmbiilues" path="res://assets/assets_hollow_japon/tilesets/circulo_enso.png" id="2_hlydc"]
+[ext_resource type="Texture2D" uid="uid://nl60rsu88ry" path="res://assets/assets_hollow_japon/tilesets/franja_tinta_titulo.png" id="3_10t1s"]
+[ext_resource type="Texture2D" uid="uid://ujiyca5v1bmx" path="res://assets/assets_hollow_japon/tilesets/sello_hanko_menu.png" id="4_mkrdo"]
+[ext_resource type="FontFile" uid="uid://cvokqofncrctc" path="res://assets/Fonts/ZenAntique-Regular.ttf" id="5_rwpx5"]
+[ext_resource type="Texture2D" uid="uid://cdhgbh7kk4307" path="res://assets/assets_hollow_japon/tilesets/separador_dorado.png" id="6_mkrdo"]
+[ext_resource type="Texture2D" uid="uid://ch18xp6mj3ym8" path="res://assets/assets_hollow_japon/tilesets/boton_tinta_normal.png" id="7_saobl"]
+[ext_resource type="Texture2D" uid="uid://cjm0hqn3lj764" path="res://assets/assets_hollow_japon/tilesets/boton_tinta_dorado_hover.png" id="8_jhhtt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_saobl"]
+texture = ExtResource("7_saobl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n6g1k"]
+texture = ExtResource("8_jhhtt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jhhtt"]
+texture = ExtResource("8_jhhtt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cj5ut"]
+texture = ExtResource("8_jhhtt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4akcp"]
+texture = ExtResource("8_jhhtt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s3oej"]
+texture = ExtResource("8_jhhtt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5mdbo"]
+texture = ExtResource("8_jhhtt")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vqkf"]
+bg_color = Color(0.7764706, 0.59607846, 0.25882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mpdhx"]
+bg_color = Color(0.7764706, 0.59607846, 0.25882354, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gx833"]
+texture = ExtResource("8_jhhtt")
+
+[node name="MenuPausa" type="CanvasLayer" unique_id=1579458078]
+process_mode = 3
+layer = 20
+script = ExtResource("1_jhhtt")
+
+[node name="FondoAtenuado" type="ColorRect" parent="." unique_id=1859390843]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.07, 0.3)
+
+[node name="PanelLateral" type="TextureRect" parent="." unique_id=973751300]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 765.0
+grow_vertical = 2
+texture = ExtResource("1_vu0xo")
+
+[node name="Enso" type="TextureRect" parent="PanelLateral" unique_id=678929612]
+modulate = Color(1, 1, 1, 0.21960784)
+layout_mode = 0
+offset_left = 38.0
+offset_top = 66.0
+offset_right = 303.0
+offset_bottom = 331.0
+texture = ExtResource("2_hlydc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FranjaTitulo" type="TextureRect" parent="PanelLateral" unique_id=120444139]
+modulate = Color(1, 1, 1, 0.6784314)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 562.0
+offset_bottom = 226.0
+texture = ExtResource("3_10t1s")
+expand_mode = 1
+
+[node name="Hanko" type="TextureRect" parent="PanelLateral" unique_id=2118055069]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 122.0
+offset_right = 586.0
+offset_bottom = 204.0
+texture = ExtResource("4_mkrdo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titulo" type="Label" parent="PanelLateral" unique_id=104738966]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 119.0
+offset_right = 330.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.98039216, 0.9647059, 0.9254902, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 74
+text = "PAUSA
+"
+
+[node name="Subtitulo" type="Label" parent="PanelLateral" unique_id=194405692]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 218.0
+offset_right = 505.0
+offset_bottom = 248.0
+theme_override_colors/font_color = Color(0.84705883, 0.69803923, 0.38431373, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 20
+text = "PRÓLOGO · EL UMBRAL DEL SANTUARIO"
+
+[node name="Separador" type="TextureRect" parent="PanelLateral" unique_id=663001941]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 255.0
+offset_right = 588.0
+offset_bottom = 285.0
+texture = ExtResource("6_mkrdo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ListaBotones" type="VBoxContainer" parent="PanelLateral" unique_id=204892371]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 368.0
+offset_right = 562.0
+offset_bottom = 808.0
+theme_override_constants/separation = 24
+
+[node name="BtnReanudar" type="Button" parent="PanelLateral/ListaBotones" unique_id=1261672085]
+custom_minimum_size = Vector2(470, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_saobl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n6g1k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jhhtt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cj5ut")
+text = "REANUDAR"
+
+[node name="BtnReiniciar" type="Button" parent="PanelLateral/ListaBotones" unique_id=260437623]
+custom_minimum_size = Vector2(470, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_saobl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n6g1k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jhhtt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4akcp")
+text = "REINICIAR
+"
+
+[node name="BtnOpciones" type="Button" parent="PanelLateral/ListaBotones" unique_id=1550810383]
+custom_minimum_size = Vector2(470, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_saobl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n6g1k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jhhtt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_s3oej")
+text = "OPCIONES
+"
+
+[node name="BtnMenuPrincipal" type="Button" parent="PanelLateral/ListaBotones" unique_id=690164510]
+custom_minimum_size = Vector2(470, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_saobl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n6g1k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jhhtt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_5mdbo")
+text = "MENÚ PRINCIPAL"
+
+[node name="PanelOpciones" type="VBoxContainer" parent="PanelLateral" unique_id=1915413608]
+visible = false
+layout_mode = 0
+offset_left = 66.0
+offset_top = 368.0
+offset_right = 562.0
+offset_bottom = 808.0
+theme_override_constants/separation = 18
+
+[node name="LabelMusica" type="Label" parent="PanelLateral/PanelOpciones" unique_id=2320338]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.69803923, 0.38431373, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 24
+text = "MUSICA"
+
+[node name="SliderMusica" type="HSlider" parent="PanelLateral/PanelOpciones" unique_id=2057831037]
+custom_minimum_size = Vector2(440, 32)
+layout_mode = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_8vqkf")
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="LabelSFX" type="Label" parent="PanelLateral/PanelOpciones" unique_id=35219555]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.69803923, 0.38431373, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 24
+text = "EFECTOS"
+
+[node name="SliderSFX" type="HSlider" parent="PanelLateral/PanelOpciones" unique_id=1275482563]
+custom_minimum_size = Vector2(440, 32)
+layout_mode = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_mpdhx")
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="BtnVolver" type="Button" parent="PanelLateral/PanelOpciones" unique_id=1338957317]
+custom_minimum_size = Vector2(470, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9411765, 0.7529412, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_saobl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n6g1k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jhhtt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_gx833")
+text = "VOLVER"
+
+[node name="GuiaTeclas" type="Label" parent="PanelLateral" unique_id=1303265651]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 942.0
+offset_right = 482.0
+offset_bottom = 966.0
+theme_override_colors/font_color = Color(0.72156864, 0.7529412, 0.8156863, 1)
+theme_override_fonts/font = ExtResource("5_rwpx5")
+text = "[ESC] Reanudar  ·  [↑/↓] Mover  ·  [ENTER] Aceptar"

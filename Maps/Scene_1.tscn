@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d3uneuhsiail4" path="res://Maps/scene_1.gd" id="1_lmnrf"]
 [ext_resource type="PackedScene" uid="uid://c6rdu4glc4eie" path="res://Characters/jugador.tscn" id="4_cj5ut"]
 [ext_resource type="PackedScene" uid="uid://jifvjrifkv6l" path="res://Props/Altar.tscn" id="4_en7n3"]
+[ext_resource type="PackedScene" uid="uid://db78fh3vu0eiw" path="res://Maps/MenuPausa.tscn" id="5_lmnrf"]
 [ext_resource type="PackedScene" uid="uid://bv6wj2xi0nclr" path="res://UI/HUD.tscn" id="6_cj5ut"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u3gou"]
@@ -24,13 +25,14 @@ a = Vector2(17, -595)
 b = Vector2(15, 29)
 
 [node name="EscenaInicial" type="Node2D" unique_id=253511891]
+position = Vector2(230, 314)
 script = ExtResource("1_lmnrf")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=2036565927]
 z_index = -10
 
 [node name="FondoSprite" type="Sprite2D" parent="Background" unique_id=1515411774]
-position = Vector2(-235, -312)
+position = Vector2(-228, -314)
 scale = Vector2(1.3953488, 1.40625)
 texture = SubResource("CompressedTexture2D_u3gou")
 centered = false
@@ -81,7 +83,7 @@ position = Vector2(556, 8)
 shape = SubResource("SegmentShape2D_en7n3")
 
 [node name="Jugador" parent="." unique_id=1751606726 instance=ExtResource("4_cj5ut")]
-position = Vector2(576.1237, 40.616817)
+position = Vector2(455.99997, 357.99997)
 scale = Vector2(0.7, 0.7)
 
 [node name="HUD" parent="." unique_id=431731274 instance=ExtResource("6_cj5ut")]
@@ -90,3 +92,5 @@ scale = Vector2(0.7, 0.7)
 z_index = -1
 position = Vector2(65, 431.00003)
 scale = Vector2(0.15, 0.15)
+
+[node name="MenuPausa" parent="." unique_id=1579458078 instance=ExtResource("5_lmnrf")]
