@@ -48,12 +48,14 @@ region_rect = Rect2(458, 28, 169, 165)
 region_filter_clip_enabled = true
 
 [node name="ColisionIni" type="StaticBody2D" parent="Floor" unique_id=1576722598]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/ColisionIni" unique_id=887095630]
 position = Vector2(-41, 12)
 shape = SubResource("WorldBoundaryShape2D_rvg3u")
 
 [node name="ZonaCaida" type="Area2D" parent="Floor" unique_id=1625768134]
+visible = false
 z_index = -1
 position = Vector2(485, 767)
 
@@ -62,6 +64,7 @@ position = Vector2(143, -1)
 shape = SubResource("SegmentShape2D_8vqkf")
 
 [node name="ColisionMapa" type="StaticBody2D" parent="Floor" unique_id=407801620]
+visible = false
 
 [node name="ColiPiso" type="CollisionPolygon2D" parent="Floor/ColisionMapa" unique_id=2003283765]
 polygon = PackedVector2Array(-238, 490, 293, 492, 293, 476, 316, 475, 316, 460, 339, 460, 339, 442, 363, 442, 363, 426, 387, 427, 388, 403, 1687, 405, 1686, 768, -237, 767)

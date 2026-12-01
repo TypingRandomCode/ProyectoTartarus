@@ -92,6 +92,7 @@ func _on_jugar_pressed() -> void:
 		return
 
 	_transicionando = true
+	GestorPartida.reiniciar_progreso()
 	if telon_fade:
 		telon_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 		var tween := create_tween()

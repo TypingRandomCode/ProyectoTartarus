@@ -6,6 +6,8 @@ const ATTACK_DISTANCE = 180.0
 const DANO = 1                # daño que hace al jugador
 const COOLDOWN_DANO = 1.0     # segundos entre golpes al jugador
 
+@export var xp_recompensa: int = 25
+
 var vida: int = 2             # muere con 2 golpes
 var muerto: bool = false
 var puede_danar: bool = true
@@ -61,10 +63,20 @@ func parpadear() -> void:
 		tw.tween_property($Sprite2D, "modulate", Color.WHITE, 0.06)
 
 func morir() -> void:
+	if muerto:
+		return
 	muerto = true
+	_otorgar_xp_jugador()
 	velocity = Vector2.ZERO
 	$CollisionShape2D.set_deferred("disabled", true)
 	$AreaAtaque/CollisionShape2D.set_deferred("disabled", true)
 	var tw := create_tween()
 	tw.tween_property($Sprite2D, "modulate", Color(1, 0.3, 0.3, 0.0), 0.4)
 	tw.tween_callback(queue_free)
+
+func _otorgar_xp_jugador() -> void:
+	var jugador := get_tree().get_first_node_in_group("jugador")
+	if jugador and jugador.has_method("ganar_xp"):
+		jugador.ganar_xp(xp_recompensa)
+	else:
+		GestorPartida.ganar_xp(xp_recompensa)
