@@ -174,10 +174,12 @@ func _on_slider_musica_value_changed(valor: float) -> void:
 	var idx := AudioServer.get_bus_index("Musica")
 	if idx == -1:
 		idx = 0
+	AudioServer.set_bus_mute(idx, valor <= 0.01)
 	AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(valor, 0.001)))
 
 func _on_slider_sfx_value_changed(valor: float) -> void:
 	var idx := AudioServer.get_bus_index("SFX")
 	if idx == -1:
 		idx = 0
+	AudioServer.set_bus_mute(idx, valor <= 0.01)
 	AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(valor, 0.001)))

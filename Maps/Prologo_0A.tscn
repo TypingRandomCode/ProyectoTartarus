@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c5mbprvmpg7d2"]
+
+[ext_resource type="Script" uid="uid://ckdma20bgi7wa" path="res://Maps/prologo_0a.gd" id="1_0alu4"]
+[ext_resource type="Texture2D" uid="uid://jtaau4txflau" path="res://assets/assets_hollow_japon/backgrounds/00a_fondo_4k.png" id="1_rsbae"]
+[ext_resource type="Texture2D" uid="uid://bo27werfbwi8j" path="res://assets/assets_hollow_japon/backgrounds/00a_plataformas_4k.png" id="2_0alu4"]
+[ext_resource type="PackedScene" uid="uid://c6rdu4glc4eie" path="res://Characters/jugador.tscn" id="4_tepdl"]
+[ext_resource type="PackedScene" uid="uid://bv6wj2xi0nclr" path="res://UI/HUD.tscn" id="6_gtin0"]
+[ext_resource type="PackedScene" uid="uid://db78fh3vu0eiw" path="res://Maps/MenuPausa.tscn" id="7_wuv34"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_izq"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_der"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_techo"]
+normal = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caida"]
+size = Vector2(721, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_torii"]
+size = Vector2(110, 270)
+
+[node name="Prologo0A" type="Node2D" unique_id=1980010101]
+script = ExtResource("1_0alu4")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1980010102]
+z_index = -10
+
+[node name="FondoSprite" type="Sprite2D" parent="Background" unique_id=1980010103]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_rsbae")
+centered = false
+
+[node name="PlataformaSprite" type="Sprite2D" parent="." unique_id=1791658245]
+z_index = -1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_0alu4")
+centered = false
+
+[node name="ColisionMapa" type="StaticBody2D" parent="." unique_id=1980010104]
+
+[node name="PisoIzquierdo" type="CollisionPolygon2D" parent="ColisionMapa" unique_id=163872698]
+position = Vector2(317.5, 952)
+polygon = PackedVector2Array(-319.5, -290, 380.5, -281, 615.5, -249, 632.5, -192, 417.5, -238, 430.5, -131, 481.5, -121, 472.5, -60, 455.5, -52, 453.5, -27, 368.5, 58, 351.5, 70, 336.5, 128, -319.5, 130)
+
+[node name="PisoDerecho" type="CollisionPolygon2D" parent="ColisionMapa" unique_id=1600568940]
+position = Vector2(1382.5, 952)
+polygon = PackedVector2Array(538.5, -272, -82.5, -277, -145.5, -264, -202.5, -260, -297.5, -246, -333.5, -185, -67.5, -249, -65.5, -223, -59.5, -219, -60.5, -192, -47.5, -172, -41.5, -142, -13.5, -55, -41.5, -47, -17.5, 98, 1.5, 130, 540.5, 126)
+
+[node name="ParedIzquierda" type="CollisionShape2D" parent="ColisionMapa" unique_id=1980010109]
+position = Vector2(15, 540)
+shape = SubResource("WorldBoundaryShape2D_izq")
+
+[node name="ParedDerecha" type="CollisionShape2D" parent="ColisionMapa" unique_id=1980010110]
+position = Vector2(1905, 540)
+shape = SubResource("WorldBoundaryShape2D_der")
+
+[node name="Techo" type="CollisionShape2D" parent="ColisionMapa" unique_id=1980010111]
+position = Vector2(960, 10)
+shape = SubResource("WorldBoundaryShape2D_techo")
+
+[node name="ZonaCaida" type="Area2D" parent="." unique_id=1980010112]
+position = Vector2(740, 1050)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaCaida" unique_id=1980010113]
+position = Vector2(283.5, 20.5)
+shape = SubResource("RectangleShape2D_caida")
+
+[node name="PuntoRespawn" type="Marker2D" parent="." unique_id=1980010114]
+position = Vector2(310, 612)
+
+[node name="Jugador" parent="." unique_id=1980010116 instance=ExtResource("4_tepdl")]
+position = Vector2(308, 614)
+scale = Vector2(0.95, 0.95)
+
+[node name="SalidaTorii" type="Area2D" parent="." unique_id=1980010118]
+position = Vector2(1805, 685)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaTorii" unique_id=1980010119]
+position = Vector2(-5, -142)
+shape = SubResource("RectangleShape2D_torii")
+
+[node name="SelloTorii" type="ColorRect" parent="SalidaTorii" unique_id=1980010120]
+offset_left = -55.0
+offset_top = -276.0
+offset_right = 35.0
+offset_bottom = -11.0
+mouse_filter = 2
+color = Color(0.85, 0.14, 0.2, 0.35)
+
+[node name="HUD" parent="." unique_id=1980010121 instance=ExtResource("6_gtin0")]
+
+[node name="MenuPausa" parent="." unique_id=1980010122 instance=ExtResource("7_wuv34")]
+visible = false
