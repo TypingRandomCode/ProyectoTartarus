@@ -4,10 +4,13 @@ extends Node2D
 @export var nombre_zona: String = "PRÓLOGO · EL UMBRAL DEL SANTUARIO"
 @export_file("*.tscn") var siguiente_escena: String = ""
 @export var ajustar_zoom_al_fondo: bool = true
+@export var tiene_altar: bool = true
+@export var ocultar_sprite_altar: bool = false
 
 var _cambiando_escena: bool = false
 
 func _ready() -> void:
+	_configurar_altar()
 	var jugador := _obtener_jugador()
 	_configurar_menu_pausa()
 
@@ -18,6 +21,16 @@ func _ready() -> void:
 
 	_conectar_zona_caida()
 	_conectar_salida_torii()
+
+func _configurar_altar() -> void:
+	var altar := get_node_or_null("Altar")
+	if not altar:
+		return
+	if not tiene_altar:
+		altar.queue_free()
+		return
+	if ocultar_sprite_altar and altar.has_node("Sprite2D"):
+		(altar.get_node("Sprite2D") as CanvasItem).visible = false
 
 func _obtener_jugador() -> Node2D:
 	var j := get_node_or_null("Jugador") as Node2D
@@ -45,9 +58,18 @@ func _configurar_respawn(jugador: Node2D) -> void:
 		jugador.global_position = GestorPartida.posicion_checkpoint
 		GestorPartida.trasladar_al_cargar = false
 
+func _buscar_fondo() -> Sprite2D:
+	var f := get_node_or_null("FondoSprite") as Sprite2D
+	if f:
+		return f
+	f = get_node_or_null("Background/FondoSprite") as Sprite2D
+	if f:
+		return f
+	return find_child("FondoSprite", true, false) as Sprite2D
+
 func _configurar_camara(jugador: Node2D) -> void:
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
-	var fondo := get_node_or_null("FondoSprite") as Sprite2D
+	var fondo := _buscar_fondo()
 	if not cam or not fondo or not fondo.texture:
 		return
 
@@ -61,10 +83,11 @@ func _configurar_camara(jugador: Node2D) -> void:
 		var z := maxf(1.0, maxf(vp.x / tam.x, vp.y / tam.y))
 		cam.zoom = Vector2(z, z)
 
-	cam.limit_left = int(min_pos.x)
-	cam.limit_top = int(min_pos.y)
-	cam.limit_right = int(max_pos.x)
-	cam.limit_bottom = int(max_pos.y)
+	cam.limit_left = int(round(min_pos.x))
+	cam.limit_top = int(round(min_pos.y))
+	cam.limit_right = int(round(max_pos.x))
+	cam.limit_bottom = int(round(max_pos.y))
+	cam.reset_smoothing()
 
 func _conectar_zona_caida() -> void:
 	var zona := get_node_or_null("ZonaCaida") as Area2D

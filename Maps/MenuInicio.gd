@@ -1,6 +1,6 @@
 extends Control
 
-var escena_juego: String = "res://Maps/Scene_1.tscn"
+var escena_juego: String = "res://Maps/Prologo_0A.tscn"
 
 var btn_jugar: BaseButton
 var btn_salir: BaseButton
@@ -85,8 +85,6 @@ func _on_jugar_pressed() -> void:
 		return
 
 	var ruta := escena_juego
-	if not ResourceLoader.exists(ruta) and ResourceLoader.exists("res://Scene_1.tscn"):
-		ruta = "res://Scene_1.tscn"
 	if not ResourceLoader.exists(ruta):
 		push_error("No se encuentra la escena: " + ruta)
 		return
